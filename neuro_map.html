@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neuro Map — interaktive Mind/Neural Map</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#10b981;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,system-ui,Arial;color:#e6eef6;background:linear-gradient(180deg,#071024 0%,#081225 100%)}
+    .app{display:grid;grid-template-columns:320px 1fr;gap:18px;height:100vh;padding:18px}
+    .panel{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(2,6,23,0.6);backdrop-filter:blur(6px)}
+    h1{font-size:18px;margin:0 0 10px}
+    label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+    input,button,select,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button{cursor:pointer;background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)}
+    #network {height:100%;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    .controls{display:flex;gap:8px;margin-top:8px}
+    .small{padding:6px;font-size:13px}
+    .meta{font-size:12px;color:var(--muted);margin-top:8px}
+    .footer{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+  </style>
+  <script src="https://unpkg.com/vis-network@9.1.2/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="panel" style="display:flex;flex-direction:column;">
+      <h1>Neuro Map — Steuerelemente</h1>
+      <label for="nodetext">Neuer Knoten (Text)</label>
+      <input id="nodetext" placeholder="z. B. Idee A" />
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="addNode" class="small">Knoten hinzufügen</button>
+        <button id="addEdge" class="small">Kante verbinden</button>
+      </div>
+      <label for="selected">Ausgewählter Knoten / Kante</label>
+      <input id="selected" readonly placeholder="Wähle einen Knoten oder Kante" />
+      <label for="updateLabel">Beschriftung bearbeiten</label>
+      <input id="updateLabel" placeholder="Neuer Text" />
+      <div class="controls">
+        <button id="applyLabel" class="small">Übernehmen</button>
+        <button id="deleteItem" class="small">Löschen</button>
+      </div>
+      <label>Import / Export</label>
+      <div style="display:flex;gap:8px">
+        <button id="exportJson" class="small">Export JSON</button>
+        <button id="importJsonBtn" class="small">Import JSON</button>
+      </div>
+      <input id="importJson" type="file" accept="application/json" style="margin-top:8px" />
+      <label>Speichern</label>
+      <div style="display:flex;gap:8px">
+        <button id="saveLocal" class="small">In Browser speichern</button>
+        <button id="loadLocal" class="small">Aus Browser laden</button>
+      </div>
+      <label>Ansicht / Export</label>
+      <div style="display:flex;gap:8px">
+        <button id="fit" class="small">Ansicht anpassen</button>
+        <button id="exportPNG" class="small">Als PNG exportieren</button>
+      </div>
+      <div class="meta">Tipp: Ziehe Knoten, um die Struktur manuell zu verändern. Halte Shift und ziehe, um mehrere Knoten zu markieren.</div>
+      <div class="footer">Erstellt von deinem Assistenten • Anpassbar — sag mir, was du möchtest</div>
+    </div>
+    <div id="network" class="panel"></div>
+  </div>
+  <script>
+    const nodes = new vis.DataSet([{ id: 1, label: 'Start' }, { id: 2, label: 'Idee' }, { id: 3, label: 'Verbinden' }]);
+    const edges = new vis.DataSet([{ id: '1-2', from: 1, to: 2 }, { id: '2-3', from: 2, to: 3 }]);
+    const container = document.getElementById('network');
+    const network = new vis.Network(container, { nodes, edges }, { interaction: { hover: true }, nodes: { shape: 'dot', size: 18 } });
+  </script>
+</body>
+</html>
